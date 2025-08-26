@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reports</h2>
+<form method="post" class="row g-3 align-items-end">
+  <div class="col-auto">
+    <label class="form-label">Subject</label>
+    <select name="subject" class="form-select">
+      <option value="" disabled selected>Select subject</option>
+      {% for sub in subjects %}
+        <option value="{{ sub }}" {% if selected_subject == sub %}selected{% endif %}>{{ sub }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-primary" type="submit">View</button>
+  </div>
+</form>
+
+{% if selected_subject %}
+<div class="mt-4">
+  <h5>Subject: {{ selected_subject }}</h5>
+  <p>
+    Class Average: 
+    {% if class_avg is not none %}
+      <span class="badge bg-info fs-6">{{ class_avg }}</span>
+    {% else %}
+      <span class="text-muted">No data</span>
+    {% endif %}
+  </p>
+
+  <h6>Topper</h6>
+  {% if topper_student and topper_grade %}
+    <div class="card">
+      <div class="card-body">
+        <strong>{{ topper_student.name }}</strong> (Roll {{ topper_student.roll_number }}) — 
+        {{ topper_grade.score }}
+      </div>
+    </div>
+  {% else %}
+    <div class="text-muted">No topper yet for this subject.</div>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}
